@@ -18,6 +18,7 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import java.math.BigDecimal;
 
 
 /**
@@ -88,9 +89,10 @@ public class SalesReportServlet extends HttpServlet {
             if ("download".equals(action)) {
                 
                 String pdfTitle = "Sales Detailed Report (" + startDateStr + "to " + endDateStr + ")";
-                String[] pdfHeaders = {"Trans ID","Date", "Product ID","Quantity","Unit Price", "Subtotal"};
+                String[] pdfHeaders = {"Trans ID", "Date", "Product ID", "Product Name", "Quantity", "Unit Price", "Subtotal"};
                 
                 List<String[]> pdfDataRows = new ArrayList<>();
+                BigDecimal grandTotal = BigDecimal.ZERO;
                 for (SalesReportDTO dto : reportData) {
                     pdfDataRows.add(new String[] {
                         "#" + dto.getTransactionId(),
@@ -101,7 +103,12 @@ public class SalesReportServlet extends HttpServlet {
                         "RM " + dto.getUnitPrice().toString(),
                         "RM " + dto.getSubtotal().toString()
                     });
+                    grandTotal = grandTotal.add(dto.getSubtotal());
                 }
+                
+                pdfDataRows.add(new String[] {
+                    "", "", "", "", "", "GRAND TOTAL", "RM " + grandTotal.toString()
+                });
                 
                 PDFExportUtil.generateGridReport(response, pdfTitle, pdfHeaders, pdfDataRows);
 

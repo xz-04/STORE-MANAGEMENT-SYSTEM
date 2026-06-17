@@ -69,14 +69,21 @@ public class InventoryReportDAO {
                     String prodName = rs.getString("product_name");
                     int currentStock = rs.getInt("current_stock");
                     int minStock = rs.getInt("min_stock");
+                                      
+                    boolean isShowCase = locName != null && 
+                                        (locName.toLowerCase().contains("show case") || locName.toLowerCase().contains("showcase"));
 
                     String status;
-                    if (currentStock <= 0) {
-                        status = "OUT OF STOCK";
-                    } else if (currentStock <= minStock) {
-                        status = "LOW STOCK";
+                    if (isShowCase) {
+                        status = null;
                     } else {
-                        status = "NORMAL";
+                        if (currentStock <= 0) {
+                            status = "OUT OF STOCK";
+                        } else if (currentStock <= minStock) {
+                            status = "LOW STOCK";
+                        } else {
+                            status = "NORMAL";
+                        }
                     }
 
                     reportList.add(new InventoryReportDTO(locName, prodId, prodName, currentStock, minStock, status));

@@ -80,6 +80,9 @@
 
                                                 <td>
                                                     <c:choose>
+                                                        <c:when test="${empty row.stockStatus}">
+                                                            <span style="color: #7a90c0; font-weight: bold;">-</span>
+                                                        </c:when>
                                                         <c:when test="${row.stockStatus == 'OUT OF STOCK'}">
                                                             <span style="background: rgba(239, 68, 68, 0.2); color: #ef4444; padding: 6px 12px; border-radius: 4px; font-weight: bold; font-size: 12px;">OUT OF STOCK</span>
                                                         </c:when>

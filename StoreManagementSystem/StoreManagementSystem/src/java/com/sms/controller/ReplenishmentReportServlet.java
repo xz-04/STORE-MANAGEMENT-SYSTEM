@@ -80,22 +80,33 @@ public class ReplenishmentReportServlet extends HttpServlet {
             List<ReplenishmentReportDTO> reportData = reportDAO.getReplenishmentReport(sqlStartDate, sqlEndDate);
 
             if ("download".equals(action)) {
+                
                 String pdfTitle = "Replenishment Report (" + startDateStr + " to " + endDateStr + ")";
                 
                 String[] pdfHeaders = {"Purchase ID", "Supplier Name", "Product Name", "Date", "Quantity", "Amount"};
 
-                
                 List<String[]> pdfDataRows = new ArrayList<>();
+
+                java.math.BigDecimal totalPurchaseAmount = java.math.BigDecimal.ZERO;
+                
                 for (ReplenishmentReportDTO dto : reportData) {
                     pdfDataRows.add(new String[] {
-                        dto.getPurchaseId(), 
+                        dto.getPurchaseId(),
                         dto.getSupplierName(),
                         dto.getProductName(),
                         dto.getOrderDate(),
                         String.valueOf(dto.getQuantity()),
                         "RM " + dto.getAmount().toString()
                     });
+                    
+                    if (dto.getAmount() != null) {
+                        totalPurchaseAmount = totalPurchaseAmount.add(dto.getAmount());
+                    }
                 }
+                
+                pdfDataRows.add(new String[] {
+                    "", "", "", "", "TOTAL AMOUNT", "RM " + totalPurchaseAmount.toString()
+                });
 
                 com.sms.util.PDFExportUtil.generateGridReport(response, pdfTitle, pdfHeaders, pdfDataRows);
             } else {
