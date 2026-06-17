@@ -84,7 +84,7 @@
                                             <c:forEach var="row" items="${reportData}" varStatus="status">
                                                 <tr>
                                                     <td class="text-muted" style="font-weight: bold;">${status.count}</td>
-                                                    <td class="text-highlight">P<fmt:formatNumber value="${row.purchaseId}" pattern="000"/></td>
+                                                    <td class="text-highlight">${row.purchaseId}</td>
                                                     <td>${row.supplierName}</td>
                                                     <td style="text-align: left;">${row.productName}</td>
                                                     <td class="text-muted" style="font-size: 14px;">${row.orderDate}</td>
