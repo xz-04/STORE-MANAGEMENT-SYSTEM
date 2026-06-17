@@ -51,11 +51,7 @@
                                         <span class="location-tag"><%= user.getRoles()%></span>
                                     </td>
                                     <td style="display: flex; gap: 8px;">                                    
-                                        <%-- Edit Button --%>
-                                        <a href="UserController?action=edit&userId=<%= user.getId()%>" 
-                                           class="btn-action btn-edit" 
-                                           style="padding: 4px 8px; background-color: #2e7d32; color: white; text-decoration: none; border-radius: 4px;">Edit</a>
-
+                                       
                                         <%-- FIXED: Delete Link routed via UserController --%>
                                         <a href="UserController?action=delete&userId=<%= user.getId()%>" 
                                            class="btn-action btn-delete"
