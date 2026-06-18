@@ -19,7 +19,7 @@
             <%@include file="sidebar.jsp" %>
 
             <div class="main-area">
-                <h1 class="page-title">User Management Center</h1>
+                <h1 class="page-title">Staff Management Center</h1>
 
                 <div class="content-area">
                     <div class="panel">
